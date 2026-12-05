@@ -20,12 +20,12 @@ verbose = []
 [target.'cfg(windows)'.dependencies.windows-sys]
 default-features = false
 features = ['Win32_System_Console', 'Win32_Foundation', 'Win32_System_Diagnostics_ToolHelp', 'Win32_System_Performance', 'Win32_System_SystemInformation', 'Win32_System_Threading', 'Win32_UI_WindowsAndMessaging']
-version = '0.61.2'
+version = '0.101.0'
 
 [target.'cfg(unix)'.dependencies.nix]
 default-features = false
 features = ['signal']
-version = '0.31.3'
+version = '0.32.0'
 
 
 # Vulkan bindings. Default features: "loaded" loads the system's Vulkan loader library at
