@@ -18,8 +18,8 @@ pub struct MostlyZeroArr<const LEN: usize>(pub [u32; LEN]);
 impl<const LEN: usize> fmt::Display for MostlyZeroArr<LEN> {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         if LEN < 8 {
-            for i in 0..LEN {
-                write!(f, "0x{:08X} ", self.0[i])?;
+            for value in self.0 {
+                write!(f, "0x{value:08X} ")?;
             }
             return Ok(());
         }
@@ -677,9 +677,7 @@ mod tests {
     #[test]
     fn spread_single_bit_flips_are_reported_as_instability() {
         let mut buf = with_errors(0x100, 0x100_0000);
-        for bit in 0..32 {
-            buf.err_bit1_idx.0[bit] = 2;
-        }
+        buf.err_bit1_idx.0 = [2; 32];
         buf.err_bitcount.0[1] = 64;
         buf.mem_bitcount.0[16] = 64;
         let cause = totals_of(&buf).likely_cause().unwrap();
